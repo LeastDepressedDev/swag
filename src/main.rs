@@ -4,6 +4,7 @@ use crate::commands::{deck_command, new_command, print_help};
 
 mod commands;
 mod volume;
+mod object_loading;
 
 macro_rules! rgx_init {
     ($str_arg:expr) => {
@@ -20,7 +21,8 @@ impl ArgReader {
         ArgReader { ops: vec![
             (rgx_init!("help"), |_| print_help()),
             (rgx_init!("deck(?<path>.*)"), deck_command),
-            (rgx_init!("new(?<force_flag> --force)*(?<path>.*)"), new_command)
+            // TODO: Implement the named flag
+            (rgx_init!(r"new((?<named_flag> --named=(\((?<named_param>.*)\)){0, 1})|(?<force_flag> --force))*(?<path>.*)"), new_command)
         ] }
     }
 
@@ -42,3 +44,4 @@ fn main() {
     let reader = ArgReader::new();
     reader.read();
 }
+
